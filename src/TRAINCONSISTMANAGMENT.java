@@ -45,34 +45,39 @@ public class TRAINCONSISTMANAGMENT {
         }
     }
     public static void main(String[] args) {
-        System.out.println("===========================================");
-        System.out.println("UC12 - Safety Compliance Check for Goods Bogies");
-        System.out.println("===========================================\n");
+        System.out.println("=========================================");
+        System.out.println(" UC13 - Performance Comparison (Loops vs Streams) ");
+        System.out.println("=========================================\n");
 
-        List<GoodsBogie> goodsBogies = new ArrayList<>();
-        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
-        goodsBogies.add(new GoodsBogie("Open", "Coal"));
-        goodsBogies.add(new GoodsBogie("Box", "Grain"));
-        goodsBogies.add(new GoodsBogie("Cylindrical", "Coal")); // unsafe
-
-        System.out.println("Goods Bogies in Train:");
-        goodsBogies.forEach(b -> System.out.println(b));
-
-        boolean isSafe = goodsBogies.stream()
-                .allMatch(bogie -> {
-                    if ("Cylindrical".equalsIgnoreCase(bogie.type)) {
-                        return "Petroleum".equalsIgnoreCase(bogie.cargo);
-                    }
-                    return true;
-                });
-
-        System.out.println("\nSafety Compliance Status: " + isSafe);
-        if (isSafe) {
-            System.out.println("Train formation is SAFE.");
-        } else {
-            System.out.println("Train formation is NOT SAFE.");
+        List<Bogie> bogies = new ArrayList<>();
+        for (int i = 1; i <= 100000; i++) {
+            bogies.add(new Bogie("Bogie-" + i, (i % 100) + 1)); // capacities between 1 and 100
         }
 
-        System.out.println("\nUC12 safety validation completed...");
+        long loopStart = System.nanoTime();
+        List<Bogie> loopFiltered = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.capacity > 60) {
+                loopFiltered.add(b);
+            }
+        }
+        long loopEnd = System.nanoTime();
+        long loopTime = loopEnd - loopStart;
+
+        long streamStart = System.nanoTime();
+        List<Bogie> streamFiltered = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+        long streamEnd = System.nanoTime();
+        long streamTime = streamEnd - streamStart;
+
+        System.out.println("Loop Execution Time (ns): " + loopTime);
+        System.out.println("Stream Execution Time (ns): " + streamTime);
+
+        System.out.println("Loop result size: " + loopFiltered.size());
+        System.out.println("Stream result size: " + streamFiltered.size());
+        System.out.println("Results match: " + (loopFiltered.size() == streamFiltered.size()));
+
+        System.out.println("\nUC13 performance benchmarking completed...");
     }
 }
