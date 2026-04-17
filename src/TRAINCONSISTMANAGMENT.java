@@ -31,13 +31,27 @@ public class TRAINCONSISTMANAGMENT {
     }
 
     static class GoodsBogie {
-        String type;
+        String shape;
         String cargo;
 
-        GoodsBogie(String type, String cargo) {
-            this.type = type;
-            this.cargo = cargo;
+        GoodsBogie(String shape) {
+            this.shape = shape;
         }
+
+        void assignCargo(String cargo) {
+            try {
+                if ("Rectangular".equalsIgnoreCase(shape) && "Petroleum".equalsIgnoreCase(cargo)) {
+                    throw new CargoSafetyException("Unsafe cargo assignment!");
+                }
+                this.cargo = cargo;
+                System.out.println("Cargo assigned successfully -> " + cargo);
+            } catch (CargoSafetyException e) {
+                System.out.println("Error: " + e.getMessage());
+            } finally {
+                System.out.println("Cargo validation completed for " + shape + " bogie");
+            }
+        }
+    }
 
         @Override
         public String toString() {
@@ -70,31 +84,16 @@ public class TRAINCONSISTMANAGMENT {
     }
 
     public static void main(String[] args) {
-        System.out.println("=========================================");
-        System.out.println(" UC14 - Handle Invalid Bogie Capacity ");
-        System.out.println("=========================================\n");
+        System.out.println("===============================================");
+        System.out.println("UC15 - Safe Cargo Assignment");
+        System.out.println("===============================================\n");
 
-        try {
-            PassengerBogie bogie1 = new PassengerBogie("Sleeper", 72);
-            System.out.println("Created Bogie: " + bogie1);
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        GoodsBogie cylindrical = new GoodsBogie("Cylindrical");
+        cylindrical.assignCargo("Petroleum"); // safe
 
-        try {
-            PassengerBogie bogie2 = new PassengerBogie("AC Chair", 0); // invalid
-            System.out.println("Created Bogie: " + bogie2);
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        GoodsBogie rectangular = new GoodsBogie("Rectangular");
+        rectangular.assignCargo("Petroleum"); // unsafe
 
-        try {
-            PassengerBogie bogie3 = new PassengerBogie("First Class", -10); // invalid
-            System.out.println("Created Bogie: " + bogie3);
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        System.out.println("\nUC14 exception handling completed...");
+        System.out.println("\nUC15 runtime handling completed...");
     }
 }
