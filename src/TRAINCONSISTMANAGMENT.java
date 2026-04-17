@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Comparator;
+import java.util.stream.Collectors;
 
 public class TRAINCONSISTMANAGMENT {
     static class Bogie {
@@ -30,26 +31,27 @@ public class TRAINCONSISTMANAGMENT {
     }
 
     public static void main(String[] args) {
-        System.out.println("UC7: Sort Bogies by Capacity (Comparator)");
-        System.out.println("************************************\n");
 
-        List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("Sleeper", 50));
-        bogies.add(new Bogie("AC Chair", 30));
-        bogies.add(new Bogie("First Class", 70));
+        System.out.println("UCB - Filter Passenger Bogies Using Streams");
+        System.out.println("===========================================");
 
-        System.out.println("Before Sorting:");
-        for (Bogie b : bogies) {
-            System.out.println(b);
-        }
+        List<Bogie> bogies = Arrays.asList(
+                new Bogie("Sleeper", 72),
+                new Bogie("AC Chair", 56),
+                new Bogie("First Class", 24),
+                new Bogie("General", 90)
+        );
 
-        bogies.sort(Comparator.comparingInt(Bogie::getCapacity));
+        System.out.println("\nAll Bogies:");
+        bogies.forEach(System.out::println);
 
-        System.out.println("\nAfter Sorting by Capacity:");
-        for (Bogie b : bogies) {
-            System.out.println(b);
-        }
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        System.out.println("\nUC7 sorting complete.");
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        filteredBogies.forEach(System.out::println);
+
+        System.out.println("\nUCB filtering completed...");
     }
 }
